@@ -39,9 +39,6 @@ public class ColorRestorer : MonoBehaviour
     // TEMPORARY test: press C to restore color
     void Update()
     {
-        if (UnityEngine.InputSystem.Keyboard.current.cKey.wasPressedThisFrame)
-        {
-            RestoreColor();
-        }
+        
     }
 }
