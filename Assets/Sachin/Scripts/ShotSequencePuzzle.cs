@@ -42,7 +42,7 @@ public class ShotSequencePuzzle : MonoBehaviour
 
             if (item.transform.name != correctOrder[i])
             {
-                Debug.Log("Wrong order, try again.");
+                Debug.Log("Slot " + i + " has '" + item.transform.name + "' but expects '" + correctOrder[i] + "'");
                 return;
             }
         }
