@@ -7,6 +7,7 @@ public class ShotSequencePuzzle : MonoBehaviour
     public XRSocketInteractor[] sockets;   // Slot_1, Slot_2, Slot_3 in order
     public string[] correctOrder = { "Shot_Wide", "Shot_Medium", "Shot_CloseUp" };
     public UnityEvent onSolved;
+    public UnityEvent onWrong;
 
     private bool solved = false;
 
@@ -43,6 +44,7 @@ public class ShotSequencePuzzle : MonoBehaviour
             if (item.transform.name != correctOrder[i])
             {
                 Debug.Log("Slot " + i + " has '" + item.transform.name + "' but expects '" + correctOrder[i] + "'");
+                onWrong.Invoke();   // before return
                 return;
             }
         }

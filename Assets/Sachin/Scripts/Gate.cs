@@ -5,6 +5,7 @@ public class Gate : MonoBehaviour
 {
     public ParticleSystem idleEffect;
     public ParticleSystem openBurst;
+    public SoundCue openSound;
     public float burstDelay = 1.5f;   // wait so the burst can be seen
     public float shrinkTime = 1f;
 
@@ -22,6 +23,7 @@ public class Gate : MonoBehaviour
     {
         if (idleEffect) idleEffect.Stop();
         if (openBurst) openBurst.Play();
+        if (openSound) openSound.Play();
 
         var col = GetComponent<Collider>();
         if (col) col.enabled = false;            // player can walk through now

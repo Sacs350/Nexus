@@ -10,6 +10,7 @@ public class PoseMatchPuzzle : MonoBehaviour
     public float targetAngle = 90f;        // arm straight out
     public float rotateTime = 1f;
     public UnityEvent onSolved;
+    public UnityEvent onWrong;
 
     bool solved;
 
@@ -49,6 +50,7 @@ public class PoseMatchPuzzle : MonoBehaviour
         else
         {
             Debug.Log("That pose doesn't match, try again.");
+            onWrong.Invoke();
         }
     }
 }

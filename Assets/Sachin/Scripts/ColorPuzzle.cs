@@ -8,6 +8,7 @@ public class ColorPuzzle : MonoBehaviour
     public XRSocketInteractor socket;      // the socket to watch
     public string correctSwatchName = "Swatch_Blue";
     public UnityEvent onSolved;            // what happens when solved
+    public UnityEvent onWrong;
 
     void OnEnable()
     {
@@ -31,6 +32,7 @@ public class ColorPuzzle : MonoBehaviour
         else
         {
             Debug.Log("Wrong color, try again.");
+            onWrong.Invoke();
         }
     }
 }
