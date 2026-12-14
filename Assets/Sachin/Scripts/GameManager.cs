@@ -10,6 +10,12 @@ public class GameManager : MonoBehaviour
     public bool filmDone;
     public bool gamesDone;
 
+    [Header("Portals")]
+    public PortalTeleporter portalDesign;
+    public PortalTeleporter portalAnimation;
+    public PortalTeleporter portalFilm;
+    public PortalTeleporter portalGames;
+
     public UnityEvent onAllComplete;   // finale trigger
 
     void Awake()
@@ -17,10 +23,10 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
-    public void CompleteDesign() { designDone = true; CheckAll(); }
-    public void CompleteAnimation() { animationDone = true; CheckAll(); }
-    public void CompleteFilm() { filmDone = true; CheckAll(); }
-    public void CompleteGames() { gamesDone = true; CheckAll(); }
+    public void CompleteDesign() { designDone = true; if (portalDesign != null) portalDesign.Unlock(); CheckAll(); }
+    public void CompleteAnimation() { animationDone = true; if (portalAnimation != null) portalAnimation.Unlock(); CheckAll(); }
+    public void CompleteFilm() { filmDone = true; if (portalFilm != null) portalFilm.Unlock(); CheckAll(); }
+    public void CompleteGames() { gamesDone = true; if (portalGames != null) portalGames.Unlock(); CheckAll(); }
 
     void CheckAll()
     {
