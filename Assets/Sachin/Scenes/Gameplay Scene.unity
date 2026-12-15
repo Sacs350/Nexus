@@ -61637,7 +61637,24 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'DESIGN: Match the color. Put the right swatch in the socket.'
+  m_text: 'DESIGN DISTRICT
+
+
+    GOAL
+
+    Find the correct box and place it in its
+    slot.
+
+
+    HOW TO PLAY
+
+    1. Look at the boxes in front of you.
+
+    2. Pick
+    up the box you think is correct and drag it to the glowing slot behind the boxes.
+
+    3.
+    Let go of the box inside the slot.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
