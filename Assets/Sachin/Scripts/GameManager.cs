@@ -9,6 +9,9 @@ public class GameManager : MonoBehaviour
     public bool animationDone;
     public bool filmDone;
     public bool gamesDone;
+    public GameObject winUI;
+
+    private float timer = 3f; // seconds of win UI then deactivate win UI
 
     [Header("Portals")]
     public PortalTeleporter portalDesign;
@@ -17,6 +20,7 @@ public class GameManager : MonoBehaviour
     public PortalTeleporter portalGames;
 
     public UnityEvent onAllComplete;   // finale trigger
+    
 
     void Awake()
     {
@@ -34,6 +38,13 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("All challenges complete!");
             onAllComplete.Invoke();
+            if (winUI != null) winUI.SetActive(true);
+            Invoke("HideWinUI", timer);
         }
+    }
+
+    void HideWinUI()
+    {
+        if (winUI != null) winUI.SetActive(false);
     }
 }
