@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public class PortalTeleporter : MonoBehaviour
 {
@@ -7,11 +6,13 @@ public class PortalTeleporter : MonoBehaviour
     public Transform destination;  // the Spawn_ object to land on
     public bool startUnlocked = false;
     public GameObject lockedMessage;
+    public float radius = 2.5f;    // how close you need to be
 
     bool unlocked;
-    Coroutine hideRoutine;
+    bool wasInside;
+    static float lastTeleportTime = -10f;
 
-    void Start() { unlocked = startUnlocked; }
+    void Start() { if (startUnlocked) unlocked = true; }
 
     public void Unlock()
     {
@@ -19,44 +20,53 @@ public class PortalTeleporter : MonoBehaviour
         Debug.Log("Unlocked: " + name);
     }
 
-    bool IsPlayer(Collider other)
+    void Update()
     {
-        return other.transform == playerRoot || other.transform.IsChildOf(playerRoot);
-    }
+        if (playerRoot == null || destination == null) return;
 
-    void OnTriggerEnter(Collider other)
-    {
-        if (!IsPlayer(other)) return;
-        if (!unlocked) { ShowLocked(); return; }
-        Teleport();
-    }
+        // Use the head position, flattened to the floor plane
+        Transform head = Camera.main != null ? Camera.main.transform : playerRoot;
+        Vector3 a = head.position; a.y = 0;
+        Vector3 b = transform.position; b.y = 0;
+        bool inside = Vector3.Distance(a, b) <= radius;
 
-    // Catches a player who is already inside when the portal unlocks
-    void OnTriggerStay(Collider other)
-    {
-        if (!unlocked || !IsPlayer(other)) return;
-        Teleport();
+        if (inside && !wasInside)
+        {
+            if (!unlocked) ShowLocked();
+            else Teleport();
+        }
+        else if (inside && unlocked) Teleport();   // already standing here when it unlocks
+
+        wasInside = inside;
     }
 
     void Teleport()
     {
+        if (Time.time - lastTeleportTime < 1f) return;
+        lastTeleportTime = Time.time;
+
         var cc = playerRoot.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
         playerRoot.SetPositionAndRotation(destination.position, destination.rotation);
+        Physics.SyncTransforms();
         if (cc != null) cc.enabled = true;
+
+        Debug.Log(name + " teleported to " + destination.name);
     }
 
     void ShowLocked()
     {
         if (lockedMessage == null) return;
         lockedMessage.SetActive(true);
-        if (hideRoutine != null) StopCoroutine(hideRoutine);
-        hideRoutine = StartCoroutine(HideAfterDelay());
+        CancelInvoke(nameof(HideLocked));
+        Invoke(nameof(HideLocked), 2f);
     }
 
-    IEnumerator HideAfterDelay()
+    void HideLocked() { if (lockedMessage != null) lockedMessage.SetActive(false); }
+
+    void OnDrawGizmos()
     {
-        yield return new WaitForSeconds(2f);
-        lockedMessage.SetActive(false);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, radius);
     }
 }
