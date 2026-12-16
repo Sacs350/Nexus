@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public bool filmDone;
     public bool gamesDone;
     public GameObject WinUI;
+    public float winUISeconds = 3f;
 
     [Header("Portals")]
     public PortalTeleporter portalDesign;
@@ -82,7 +83,13 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("All challenges complete!");
             WinUI.SetActive(true);
+            Invoke(nameof(HideWinUI), winUISeconds);
             onAllComplete.Invoke();
         }
+    }
+
+    void HideWinUI()
+    {
+        if (WinUI != null) WinUI.SetActive(false);
     }
 }
