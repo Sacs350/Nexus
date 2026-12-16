@@ -5976,11 +5976,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1237210315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 44, y: 69}
-  m_SizeDelta: {x: 549.4, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -0.0014648438, y: 0}
+  m_SizeDelta: {x: 549.4, y: 0}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &136877028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6030,12 +6030,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 30
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 10
+  m_fontSizeMax: 30
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -6069,7 +6069,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: -44.601448}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -19642,6 +19642,7 @@ MonoBehaviour:
   filmDone: 0
   gamesDone: 0
   WinUI: {fileID: 1741443262}
+  winUISeconds: 3
   portalDesign: {fileID: 1717729684}
   portalAnimation: {fileID: 545705155}
   portalFilm: {fileID: 1110106600}
@@ -31814,11 +31815,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1237210315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.0014648438, y: 0}
+  m_SizeDelta: {x: 707.7666, y: 0}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &927213460
 MonoBehaviour:
   m_ObjectHideFlags: 0
