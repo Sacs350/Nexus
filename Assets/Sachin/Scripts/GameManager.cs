@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,9 +10,6 @@ public class GameManager : MonoBehaviour
     public bool animationDone;
     public bool filmDone;
     public bool gamesDone;
-    public GameObject winUI;
-
-    private float timer = 3f; // seconds of win UI then deactivate win UI
 
     [Header("Portals")]
     public PortalTeleporter portalDesign;
@@ -19,32 +17,71 @@ public class GameManager : MonoBehaviour
     public PortalTeleporter portalFilm;
     public PortalTeleporter portalGames;
 
-    public UnityEvent onAllComplete;   // finale trigger
-    
+    [Header("Completion message")]
+    public GameObject completeMessage;   // CompleteMessage (the object)
+    public TMP_Text completeText;        // CompleteMessage's TMP text
+    public float messageSeconds = 5f;
+
+    public UnityEvent onAllComplete;     // finale trigger
 
     void Awake()
     {
         Instance = this;
     }
 
-    public void CompleteDesign() { designDone = true; if (portalDesign != null) portalDesign.Unlock(); CheckAll(); }
-    public void CompleteAnimation() { animationDone = true; if (portalAnimation != null) portalAnimation.Unlock(); CheckAll(); }
-    public void CompleteFilm() { filmDone = true; if (portalFilm != null) portalFilm.Unlock(); CheckAll(); }
-    public void CompleteGames() { gamesDone = true; if (portalGames != null) portalGames.Unlock(); CheckAll(); }
+    public void CompleteDesign()
+    {
+        designDone = true;
+        if (portalDesign != null) portalDesign.Unlock();
+        ShowMessage("Challenge complete! Step into the portal to travel to the Animation district.");
+        CheckAll();
+    }
+
+    public void CompleteAnimation()
+    {
+        animationDone = true;
+        if (portalAnimation != null) portalAnimation.Unlock();
+        ShowMessage("Challenge complete! Step into the portal to travel to the Film district.");
+        CheckAll();
+    }
+
+    public void CompleteFilm()
+    {
+        filmDone = true;
+        if (portalFilm != null) portalFilm.Unlock();
+        ShowMessage("Challenge complete! Step into the portal to travel to the Games district.");
+        CheckAll();
+    }
+
+    public void CompleteGames()
+    {
+        gamesDone = true;
+        if (portalGames != null) portalGames.Unlock();
+        ShowMessage("Challenge complete! Step into the portal to travel back to the Design district.");
+        CheckAll();
+    }
+
+    void ShowMessage(string text)
+    {
+        if (completeMessage == null) return;
+        if (completeText != null) completeText.text = text;
+        completeMessage.SetActive(true);
+        CancelInvoke(nameof(HideMessage));
+        Invoke(nameof(HideMessage), messageSeconds);
+    }
+
+    void HideMessage()
+    {
+        if (completeMessage != null) completeMessage.SetActive(false);
+    }
 
     void CheckAll()
     {
         if (designDone && animationDone && filmDone && gamesDone)
         {
             Debug.Log("All challenges complete!");
+            ShowMessage("All challenges complete! Watch the city's color return.");
             onAllComplete.Invoke();
-            if (winUI != null) winUI.SetActive(true);
-            Invoke("HideWinUI", timer);
         }
-    }
-
-    void HideWinUI()
-    {
-        if (winUI != null) winUI.SetActive(false);
     }
 }
