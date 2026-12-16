@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public bool animationDone;
     public bool filmDone;
     public bool gamesDone;
+    public GameObject WinUI;
 
     [Header("Portals")]
     public PortalTeleporter portalDesign;
@@ -80,7 +81,7 @@ public class GameManager : MonoBehaviour
         if (designDone && animationDone && filmDone && gamesDone)
         {
             Debug.Log("All challenges complete!");
-            ShowMessage("All challenges complete! Watch the city's color return.");
+            WinUI.SetActive(true);
             onAllComplete.Invoke();
         }
     }
